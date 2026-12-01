@@ -22,14 +22,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hashcat";
-  version = "7.1.2";
+  version = "8.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://hashcat.net/files/hashcat-${finalAttrs.version}.tar.gz";
-    hash = "sha256-lUamMm10dTC0T8wHm6utQDBKh/MtPJCAAW1Ys5z8i5Y=";
+    hash = "sha256-32GRLPnZTdM2r5NJqGRxZ2H9nss6gH4vCsVsGzajMJw=";
   };
 
   postPatch = ''
@@ -37,7 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
      # Remove hardcoded paths on darwin
     substituteInPlace src/Makefile \
       --replace-fail "export MACOSX_DEPLOYMENT_TARGET" "#export MACOSX_DEPLOYMENT_TARGET" \
-      --replace-fail "/usr/bin/ar" "ar" \
       --replace-fail "/usr/bin/sed" "sed" \
       --replace-fail '-i ""' '-i'
   '';
